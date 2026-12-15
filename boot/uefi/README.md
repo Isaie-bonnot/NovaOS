@@ -1,48 +1,54 @@
 # UEFI bootstrap — x86-64
 
-The source in this directory is the first firmware-level proof of life.
-
-It is a small UEFI application. It is **not** a bootloader that loads the NovaOS kernel yet, and it is **not** the kernel itself.
+The source in this directory is a minimal UEFI application. It is **not** a kernel loader and does not load a NovaOS kernel yet.
 
 ## Build requirements
 
-On a Debian/Ubuntu Linux host, install the compiler and GNU-EFI development files:
+On Debian/Ubuntu:
 
 ```sh
 sudo apt update
-sudo apt install build-essential gnu-efi binutils
+sudo apt install build-essential gnu-efi binutils make qemu-system-x86 ovmf
 ```
 
-Then, from the repository root:
+Build from the repository root:
 
 ```sh
 make efi-x86_64
 ```
 
-The expected output is:
+Expected output: `build/x86_64/BOOTX64.EFI`.
 
-```text
-build/x86_64/BOOTX64.EFI
+GNU-EFI paths vary by distribution. Override `EFI_CRT`, `EFI_LDS`, `EFI_LIBDIR`, `EFI_INC`, or `EFI_ARCH_INC` if needed.
+
+## Run in QEMU with OVMF
+
+After building:
+
+```sh
+make run-uefi-x86_64
 ```
 
-GNU-EFI library and linker-script paths differ between distributions. If the build reports a missing file, inspect the package paths and override `EFI_CRT`, `EFI_LDS`, `EFI_LIBDIR`, `EFI_INC`, or `EFI_ARCH_INC` in the make command.
+The helper script:
+1. Finds the OVMF code and variable templates in common Debian/Ubuntu locations.
+2. Copies the EFI application to the removable-media path `EFI/BOOT/BOOTX64.EFI`.
+3. Copies the variable template into `build/` so the installed template is not modified.
+4. Starts a QEMU x86-64 virtual machine with networking disabled.
 
-## Firmware test
+If OVMF is installed elsewhere, provide the paths:
 
-Use a UEFI-enabled virtual machine (for example, QEMU with OVMF firmware). Create a FAT-formatted EFI System Partition image and place the executable at:
-
-```text
-/EFI/BOOT/BOOTX64.EFI
+```sh
+OVMF_CODE=/path/to/OVMF_CODE.fd OVMF_VARS=/path/to/OVMF_VARS.fd make run-uefi-x86_64
 ```
 
-Boot the virtual machine using that image. A successful test displays:
+A successful run should display:
 
 - NovaOS UEFI bootstrap
 - Firmware entry: OK
 - Kernel loading: not implemented yet
 
-The exact QEMU/OVMF command depends on the host's firmware package and disk-image setup; it will be documented after the first tested environment is selected.
+This test has been automated in the repository, but it is **not claimed as passed** until it has actually been run on a host with GNU-EFI, QEMU, and OVMF installed.
 
-## Next step
+## Scope
 
-Once this application builds and boots reliably, define the boot handoff structure and implement loading of a separate freestanding kernel image. Do not add kernel loading before the firmware test is reproducible.
+This milestone verifies only that UEFI can launch the NovaOS EFI application and that the firmware console works. Kernel loading, memory-map handoff, and hardware initialization are future work.
