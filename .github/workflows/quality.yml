@@ -1,0 +1,22 @@
+name: NovaOS quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  structure:
+    name: Validate repository foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check required project files
+        run: python tools/check_structure.py
