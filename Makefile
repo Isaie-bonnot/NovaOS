@@ -1,30 +1,25 @@
 # NovaOS initial build file.
 # Requires a Linux host and a GNU-EFI development toolchain.
-#
-# Example (Debian/Ubuntu):
-#   sudo apt install build-essential gnu-efi binutils
-#
-# The exact GNU-EFI paths vary by distribution. Override EFI_* variables
-# on the make command line if your system installs them elsewhere.
+# Debian/Ubuntu: sudo apt install build-essential gnu-efi binutils make python3
 
-ARCH       ?= x86_64
-EFI_CC     ?= gcc
-EFI_LD     ?= ld
+ARCH        ?= x86_64
+EFI_CC      ?= gcc
+EFI_LD      ?= ld
 EFI_OBJCOPY ?= objcopy
 
-EFI_CRT    ?= /usr/lib/crt0-efi-x86_64.o
-EFI_LDS    ?= /usr/lib/elf_x86_64_efi.lds
-EFI_LIBDIR ?= /usr/lib
-EFI_INC    ?= /usr/include/efi
+EFI_CRT      ?= /usr/lib/crt0-efi-x86_64.o
+EFI_LDS      ?= /usr/lib/elf_x86_64_efi.lds
+EFI_LIBDIR   ?= /usr/lib
+EFI_INC      ?= /usr/include/efi
 EFI_ARCH_INC ?= /usr/include/efi/x86_64
-EFI_LIBS   ?= -lefi -lgnuefi
+EFI_LIBS     ?= -lefi -lgnuefi
 
 BUILD_DIR  := build/$(ARCH)
 EFI_OBJECT := $(BUILD_DIR)/BOOTX64.so
 EFI_IMAGE  := $(BUILD_DIR)/BOOTX64.EFI
 EFI_SOURCE := boot/uefi/main.c
 
-.PHONY: all efi-x86_64 clean check
+.PHONY: all efi-x86_64 run-uefi-x86_64 clean check
 
 all: efi-x86_64
 
@@ -48,6 +43,9 @@ $(EFI_IMAGE): $(EFI_OBJECT)
 	$(EFI_OBJCOPY) -j .text -j .sdata -j .data -j .dynamic \
 		-j .dynsym -j .rel -j .rela -j .reloc \
 		--target=efi-app-x86_64 $< $@
+
+run-uefi-x86_64: efi-x86_64
+	bash tools/run_uefi_qemu.sh
 
 check:
 	python3 tools/check_structure.py
