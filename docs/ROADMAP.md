@@ -27,6 +27,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Confirm current compiler capabilities in the NOVA repository.
 - [ ] Define x86-64 freestanding target and object output.
 - [ ] Specify and test ABI, data layout, and fixed-width types.
+- [x] Draft kernel internal interface contracts (design only: docs/KERNEL_INTERNAL_INTERFACES.md).
 - [x] Draft user-space ABI requirements (design only: docs/USERSPACE_ABI_DESIGN.md).
 - [ ] Compile and link a minimal NOVA freestanding program.
 - [ ] Establish a reproducible compiler test in CI.
@@ -50,6 +51,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Add user-mode transition.
 - [ ] Launch a first user-space task.
 - [ ] Add storage, device, and network services in NOVA.
+- [x] Draft driver interface contract (design only: docs/DRIVER_INTERFACE_CONTRACT.md).
 - [ ] Define security and permissions model.
 
 ## M7 — NOVA runtime and native environment
