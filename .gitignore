@@ -1,0 +1,29 @@
+# Build outputs
+/build/
+/out/
+/dist/
+*.o
+*.a
+*.so
+*.efi
+*.elf
+*.bin
+*.img
+*.iso
+*.map
+
+# Debug and crash artifacts
+*.log
+*.core
+core
+
+# Editor and IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS noise
+.DS_Store
+Thumbs.db
