@@ -53,6 +53,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Add user-mode transition.
 - [ ] Launch a first user-space task.
 - [ ] Add storage, device, and network services in NOVA.
+- [x] Draft power management architecture (design only: docs/POWER_MANAGEMENT_DESIGN.md).
 - [x] Draft driver interface contract (design only: docs/DRIVER_INTERFACE_CONTRACT.md).
 - [ ] Define security and permissions model.
 
