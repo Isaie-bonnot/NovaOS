@@ -5,7 +5,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 ## M0 — Repository foundation
 - [x] Establish repository structure and project documentation.
 - [x] Record the kernel, firmware, and CPU-target decisions.
-- [ ] Add continuous integration and coding conventions.
+- [x] Record NOVA as the primary system language.
 - [ ] Confirm the initial license.
 
 ## M1 — UEFI proof of life (x86-64)
@@ -14,62 +14,60 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Run it in a UEFI virtual machine.
 - [ ] Document a repeatable test.
 
-## M2 — Boot protocol
-- [ ] Define a versioned boot information structure.
-- [ ] Read the UEFI memory map.
-- [ ] Define framebuffer and basic platform-information handoff.
+## M2 — Boot protocol and kernel loading
+- [x] Draft a versioned, language-neutral boot handoff specification.
+- [ ] Freeze signature, record layout, and architecture identifiers.
+- [ ] Read and normalize the UEFI memory map.
+- [ ] Define framebuffer and platform-information records.
+- [ ] Define kernel image format and entry ABI.
 - [ ] Load and validate a separate kernel image.
+- [ ] Add host-side protocol validation tests.
 
-## M3 — First kernel entry
-- [ ] Enter a freestanding x86-64 kernel.
-- [ ] Establish a known CPU execution environment.
+## M3 — NOVA freestanding toolchain
+- [ ] Confirm current compiler capabilities in the NOVA repository.
+- [ ] Define x86-64 freestanding target and object output.
+- [ ] Specify and test ABI, data layout, and fixed-width types.
+- [ ] Compile and link a minimal NOVA freestanding program.
+- [ ] Establish a reproducible compiler test in CI.
+
+## M4 — First NOVA kernel entry
+- [ ] Add a minimal architecture-specific entry bridge.
+- [ ] Enter a NOVA kernel function using a tested ABI.
+- [ ] Validate boot information from NOVA.
 - [ ] Add serial logging and panic handling.
-- [ ] Add a minimal emulator test.
 
-## M4 — Kernel foundations
+## M5 — Kernel foundations in NOVA
 - [ ] Physical memory management.
 - [ ] Virtual memory management.
 - [ ] Interrupt and exception handling.
 - [ ] Basic scheduler and threads.
 - [ ] Initial IPC primitives.
 
-## M5 — User space
+## M6 — User space and system services
 - [ ] Define executable format and process ABI.
 - [ ] Add user-mode transition.
 - [ ] Launch a first user-space task.
-- [ ] Add service communication.
+- [ ] Add storage, device, and network services in NOVA.
+- [ ] Define security and permissions model.
 
-## M6 — System services
-- [ ] Storage and filesystem service.
-- [ ] Device-management service.
-- [ ] Networking architecture.
-- [ ] Security and permissions model.
-
-## M7 — NOVA integration
-- [ ] Define NOVA's freestanding target and ABI.
-- [ ] Compile and link a minimal NOVA program.
+## M7 — NOVA runtime and native environment
 - [ ] Add NOVA runtime initialization.
-- [ ] Write a first user-space system service in NOVA.
-- [ ] Gradually migrate suitable components.
+- [ ] Build system libraries and SDK.
+- [ ] Implement desktop services and native applications in NOVA.
+- [ ] Define application packaging and updates.
 
 ## M8 — AArch64 support
 - [ ] Define AArch64 boot and platform interfaces.
 - [ ] Add architecture-specific startup code.
-- [ ] Boot the same kernel foundations on an ARM64 emulator.
+- [ ] Boot shared NOVA kernel foundations on an ARM64 emulator.
 - [ ] Keep shared kernel interfaces architecture-neutral.
 
-## M9 — Desktop and native applications
-- [ ] Framebuffer/display abstraction.
-- [ ] Compositor and window management.
-- [ ] Input and audio services.
-- [ ] Native terminal, file manager, settings, and editor.
-
-## M10 — Developer and release quality
-- [ ] SDK and application build tools.
+## M9 — Developer and release quality
 - [ ] Installer and update strategy.
 - [ ] Security review and test coverage.
 - [ ] Versioned development releases.
+- [ ] Evaluate NOVA compiler self-hosting when technically viable.
 
 ## Current focus
 
-Work on **M1 only** until the UEFI proof of life is reproducible. Avoid implementing desktop, networking, or a full NOVA kernel before the boot and compiler foundations exist.
+Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. The boot protocol draft is a design artifact, not working boot code.
