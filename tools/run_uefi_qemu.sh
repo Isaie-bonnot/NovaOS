@@ -16,13 +16,13 @@ command -v qemu-system-x86_64 >/dev/null 2>&1 || fail "qemu-system-x86_64 is mis
 [[ -f "$EFI_IMAGE" ]] || fail "EFI image missing. Run: make efi-x86_64"
 
 if [[ -z "$OVMF_CODE" ]]; then
-    for candidate in /usr/share/OVMF/OVMF_CODE.fd /usr/share/ovmf/OVMF_CODE.fd; do
+    for candidate in /usr/share/OVMF/OVMF_CODE.fd /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/ovmf/OVMF_CODE.fd /usr/share/ovmf/OVMF_CODE_4M.fd; do
         if [[ -f "$candidate" ]]; then OVMF_CODE="$candidate"; break; fi
     done
 fi
 
 if [[ -z "$OVMF_VARS_TEMPLATE" ]]; then
-    for candidate in /usr/share/OVMF/OVMF_VARS.fd /usr/share/ovmf/OVMF_VARS.fd; do
+    for candidate in /usr/share/OVMF/OVMF_VARS.fd /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/ovmf/OVMF_VARS.fd /usr/share/ovmf/OVMF_VARS_4M.fd; do
         if [[ -f "$candidate" ]]; then OVMF_VARS_TEMPLATE="$candidate"; break; fi
     done
 fi
