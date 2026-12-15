@@ -14,6 +14,7 @@ REQUIRED_FILES = (
     "docs/DECISIONS.md",
     "boot/uefi/main.c",
     "boot/uefi/README.md",
+    "tools/run_uefi_qemu.sh",
 )
 
 missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
