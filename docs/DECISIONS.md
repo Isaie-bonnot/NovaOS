@@ -26,17 +26,25 @@ This file records decisions that affect the project's long-term structure.
 
 **Reason:** A staged approach makes the first boot pipeline easier to debug while preserving architecture separation from the start.
 
-## DEC-005 — NOVA as the intended system language
+## DEC-005 — NOVA is the primary system language
 
-**Decision:** NOVA is the intended language for system software and native applications over time.
+**Decision:** NOVA is the intended primary language for the kernel, HAL, system services, runtime, desktop, and native applications.
 
-**Reason:** It is a core goal of the project. However, the compiler, ABI, freestanding support, and runtime must mature before NOVA can replace bootstrap C and assembly.
+**Reason:** Building an operating system around the user's own language is a core project requirement. The NOVA compiler and runtime must therefore gain freestanding output, a documented ABI, predictable data layout, and low-level interoperability.
+
+**Bootstrap exception:** The earliest UEFI bridge may use minimal C and assembly until NOVA can compile and link suitable freestanding binaries. This exception must not expand into writing the kernel and services in C.
 
 ## DEC-006 — Real milestones over empty scaffolding
 
 **Decision:** A folder or placeholder file does not count as an implemented subsystem.
 
 **Reason:** Progress must be measurable through working code, builds, and tests.
+
+## DEC-007 — Language-neutral boot interface
+
+**Decision:** The boot handoff is a versioned binary protocol independent of C or NOVA syntax.
+
+**Reason:** The loader and eventual NOVA kernel must interoperate through stable fixed-width fields and explicit validation rules.
 
 ## How to change a decision
 
