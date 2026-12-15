@@ -37,6 +37,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Enter a NOVA kernel function using a tested ABI.
 - [ ] Validate boot information from NOVA.
 - [ ] Add serial logging and panic handling.
+- [x] Draft logging and diagnostics architecture (design only: docs/LOGGING_AND_DIAGNOSTICS_DESIGN.md).
 
 ## M5 — Kernel foundations in NOVA
 - [ ] Physical memory management.
