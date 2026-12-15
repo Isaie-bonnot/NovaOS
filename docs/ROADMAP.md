@@ -55,6 +55,8 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Build system libraries and SDK.
 - [ ] Implement desktop services and native applications in NOVA.
 - [ ] Define application packaging and updates.
+- [x] Draft desktop environment architecture (design only: docs/DESKTOP_ENVIRONMENT_DESIGN.md).
+- [x] Draft package manager architecture (design only: docs/PACKAGE_MANAGER_DESIGN.md).
 
 ## M8 — AArch64 support
 - [ ] Define AArch64 boot and platform interfaces.
@@ -63,11 +65,12 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Keep shared kernel interfaces architecture-neutral.
 
 ## M9 — Developer and release quality
-- [ ] Installer and update strategy.
+- [ ] Implement installer and update strategy.
+- [x] Draft installer and update architecture (design only: docs/INSTALLER_AND_UPDATE_DESIGN.md).
 - [ ] Security review and test coverage.
 - [ ] Versioned development releases.
 - [ ] Evaluate NOVA compiler self-hosting when technically viable.
 
 ## Current focus
 
-Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. The boot protocol draft is a design artifact, not working boot code.
+Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, and installer documents are design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
