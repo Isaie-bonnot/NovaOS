@@ -27,6 +27,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Confirm current compiler capabilities in the NOVA repository.
 - [ ] Define x86-64 freestanding target and object output.
 - [ ] Specify and test ABI, data layout, and fixed-width types.
+- [x] Draft user-space ABI requirements (design only: docs/USERSPACE_ABI_DESIGN.md).
 - [ ] Compile and link a minimal NOVA freestanding program.
 - [ ] Establish a reproducible compiler test in CI.
 
@@ -45,6 +46,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## M6 — User space and system services
 - [ ] Define executable format and process ABI.
+- [x] Draft executable format requirements (design only: docs/EXECUTABLE_FORMAT_DESIGN.md).
 - [ ] Add user-mode transition.
 - [ ] Launch a first user-space task.
 - [ ] Add storage, device, and network services in NOVA.
