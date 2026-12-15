@@ -44,6 +44,8 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Interrupt and exception handling.
 - [ ] Basic scheduler and threads.
 - [ ] Initial IPC primitives.
+- [x] Draft IPC protocol and service communication contract (design only: docs/IPC_PROTOCOL.md).
+- [x] Draft device discovery and hardware registry architecture (design only: docs/DEVICE_DISCOVERY_DESIGN.md).
 
 ## M6 — User space and system services
 - [ ] Define executable format and process ABI.
