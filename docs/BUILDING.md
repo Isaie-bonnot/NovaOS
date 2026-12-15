@@ -2,40 +2,25 @@
 
 ## Current support
 
-The current build target is a minimal **x86-64 UEFI application**. It is not yet a complete operating system and does not load a kernel.
-
-The build instructions currently target a Linux development host with GCC, GNU-EFI, GNU binutils, Make, and Python 3.
+The current target is a minimal x86-64 UEFI application. NovaOS is not yet a complete operating system and does not load a kernel.
 
 ## Dependencies
 
-On Debian or Ubuntu:
+On Debian/Ubuntu:
 
 ```sh
 sudo apt update
-sudo apt install build-essential gnu-efi binutils make python3
+sudo apt install build-essential gnu-efi binutils make python3 qemu-system-x86 ovmf
 ```
 
-## Validate the repository
-
-From the repository root:
+## Validate and build
 
 ```sh
 make check
-```
-
-This checks that the required foundation files are present.
-
-## Build the UEFI application
-
-```sh
 make efi-x86_64
 ```
 
-Expected output:
-
-```text
-build/x86_64/BOOTX64.EFI
-```
+The EFI executable is written to `build/x86_64/BOOTX64.EFI`.
 
 If GNU-EFI files are installed in non-standard locations, override the corresponding Make variables. For example:
 
@@ -43,20 +28,25 @@ If GNU-EFI files are installed in non-standard locations, override the correspon
 make efi-x86_64 EFI_CRT=/path/to/crt0-efi-x86_64.o EFI_LDS=/path/to/elf_x86_64_efi.lds
 ```
 
-## Clean generated files
+## Run the firmware test
+
+```sh
+make run-uefi-x86_64
+```
+
+The helper uses QEMU and OVMF, puts the executable at the standard removable-media path, and starts the virtual machine without networking. If the OVMF files are not in common Debian/Ubuntu locations, set `OVMF_CODE` and `OVMF_VARS` to their paths. See [the UEFI notes](../boot/uefi/README.md).
+
+## Clean
 
 ```sh
 make clean
 ```
 
-## What is not supported yet
+## Not implemented yet
 
-- A separate NovaOS kernel image
-- Loading a kernel from the EFI application
-- Memory-map handoff
-- A kernel linker script
+- A separate kernel image and kernel loading
+- Memory-map and framebuffer handoff
+- Kernel linker script and entry point
 - Interrupt, memory-management, or scheduler initialization
 - ARM64 boot
-- NOVA compilation inside the operating system
-
-These are future milestones and should be implemented with explicit interfaces and tests.
+- NOVA compilation inside NovaOS
