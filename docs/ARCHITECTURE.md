@@ -4,17 +4,17 @@
 
 ## 1. System overview
 
-NovaOS is designed as a from-scratch operating system with a hybrid kernel and a native application model.
+NovaOS is designed as a from-scratch operating system with a hybrid kernel and a native application model. NOVA is the intended primary language for the operating system itself.
 
 The high-level layers are:
 
-1. **Firmware:** UEFI initializes the platform and launches the NovaOS boot application.
-2. **Boot layer:** validates the environment, gathers firmware information, and will eventually load the kernel.
-3. **Kernel:** owns privileged CPU state, memory management, scheduling, interrupts, and core IPC mechanisms.
-4. **HAL:** provides controlled interfaces to architecture and device-specific functionality.
-5. **User space:** hosts services such as storage, networking, device management, and the graphical session.
-6. **NOVA runtime:** makes the NOVA language usable for system and application development once its ABI and runtime are defined.
-7. **Desktop and applications:** native user-facing environment.
+1. **Firmware:** UEFI initializes the platform and launches the NovaOS EFI application.
+2. **Boot layer:** validates the environment, gathers firmware information, and loads the kernel.
+3. **Kernel:** owns privileged CPU state, memory management, scheduling, interrupts, and core IPC mechanisms. Its intended implementation language is NOVA.
+4. **HAL:** provides controlled interfaces to architecture and device-specific functionality, primarily in NOVA with narrowly scoped assembly.
+5. **User space:** hosts services such as storage, networking, device management, and the graphical session, intended to be written in NOVA.
+6. **NOVA runtime:** provides language runtime and system integration.
+7. **Desktop and applications:** native user-facing environment, intended to use NOVA.
 
 ## 2. Kernel model
 
@@ -45,9 +45,9 @@ This is a target design, not a claim that these subsystems exist yet.
 - Initial target: x86-64 UEFI.
 - Planned second target: AArch64 (ARM64) UEFI.
 - The first milestone is a UEFI application that can be launched by firmware.
-- A later milestone will define a stable boot handoff structure and load a freestanding kernel image.
+- A later milestone defines a stable, versioned boot handoff and loads a separate kernel image.
 
-The x86-64 and AArch64 implementations must remain separated where their boot protocols, CPU setup, or calling conventions differ.
+The earliest firmware bridge may use minimal C and architecture-specific assembly while the NOVA compiler gains freestanding and ABI support. This bridge is temporary and must remain small.
 
 ## 4. CPU support strategy
 
@@ -58,20 +58,15 @@ The project intends to support both x86-64 and ARM64, but implementation will be
 
 Shared code must not assume x86-specific page tables, interrupt controllers, registers, or calling conventions.
 
-## 5. NOVA language integration
+## 5. NOVA language requirement
 
-NOVA is the intended system-level language. Its integration depends on technical prerequisites:
+NOVA is the intended primary language for the kernel, HAL, system services, runtime, desktop, and native applications.
 
-- A documented compiler output format and calling convention
-- A stable ABI
-- Freestanding compilation support
-- A defined memory model
-- Runtime initialization rules
-- Access to hardware and kernel interfaces through explicit APIs
+The NOVA toolchain must provide a freestanding target, object-file output, a documented ABI, predictable data layout, fixed-width integer types, runtime initialization control, and explicit hardware/assembly interoperability.
 
-Until those exist, low-level bootstrap code will use C and architecture-specific assembly where required. NOVA components can be introduced incrementally after the compiler can produce and link suitable binaries.
+See [NOVA system-language plan](NOVA_FREESTANDING.md) for the requirements and migration stages.
 
-**Self-hosting is a long-term milestone, not an initial assumption.**
+The compiler and ABI are maintained in the separate [NOVA repository](https://github.com/Isaie-bonnot/NOVA). The boot protocol must remain language-neutral so the eventual NOVA kernel can consume it without depending on C-specific structures.
 
 ## 6. Repository boundaries
 
@@ -79,12 +74,13 @@ Until those exist, low-level bootstrap code will use C and architecture-specific
 - `kernel/`: privileged core and CPU-specific implementation.
 - `hal/`: hardware abstraction interfaces.
 - `system/`: user-space services and system APIs.
-- `runtime/`: NOVA runtime and language bindings.
+- `runtime/`: NOVA runtime and system integration.
 - `desktop/`: compositor, window manager, and shell.
 - `apps/`: first-party native applications.
 - `sdk/`: headers, libraries, and developer tools.
 - `tests/`: unit, integration, and emulator tests.
 - `tools/`: build helpers and developer utilities.
+- `docs/`: architecture, roadmap, and engineering decisions.
 
 ## 7. Design constraints
 
@@ -93,3 +89,4 @@ Until those exist, low-level bootstrap code will use C and architecture-specific
 - Privileged code should remain small and auditable.
 - Hardware access must be isolated behind architecture or device interfaces.
 - Every milestone should include a reproducible test procedure.
+- C is a bootstrap/interoperability tool only, not the intended language for the kernel or system services.
