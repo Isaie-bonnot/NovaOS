@@ -32,6 +32,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## M3 — NOVA freestanding toolchain
 - [ ] Confirm current compiler capabilities in the NOVA repository.
+- [x] Define NovaOS-side NOVA compiler integration acceptance gates (design/checklist only: docs/NOVA_KERNEL_INTEGRATION.md).
 - [ ] Define x86-64 freestanding target and object output.
 - [ ] Specify and test ABI, data layout, and fixed-width types.
 - [x] Draft kernel internal interface contracts (design only: docs/KERNEL_INTERNAL_INTERFACES.md).
@@ -90,4 +91,4 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## Current focus
 
-Manually verify the normal EFI application's visible console output and return to firmware, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Manually verify the normal EFI application's visible console output and return to firmware. In parallel, use docs/NOVA_KERNEL_INTEGRATION.md as the acceptance gate for the NOVA compiler; do not begin a kernel implementation until its freestanding target, object output, ABI, and data layout are demonstrated. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
