@@ -1,0 +1,74 @@
+# NovaOS physical-page accounting prototype in NOVA.
+# This models counters only. It does NOT allocate, map, or access physical pages.
+# All counters are u64 page counts; page size is kept separate from page indices.
+
+type PageAccounting {
+    total_pages: u64
+    free_pages: u64
+    reserved_pages: u64
+    allocated_pages: u64
+}
+
+page_size_bytes = <$4096>
+
+# Example state: 256 MiB represented as 65,536 pages of 4 KiB.
+accounting = PageAccounting {
+    total_pages = <$65536>
+    free_pages = <$65536>
+    reserved_pages = <$0>
+    allocated_pages = <$0>
+}
+
+accounting_pointer = ref_as(accounting, <@PageAccounting>)
+
+total_pages_ref = field_ref(accounting_pointer, <@total_pages>)
+free_pages_ref = field_ref(accounting_pointer, <@free_pages>)
+reserved_pages_ref = field_ref(accounting_pointer, <@reserved_pages>)
+allocated_pages_ref = field_ref(accounting_pointer, <@allocated_pages>)
+
+# Reserve 256 pages for firmware/runtime-owned regions.
+# This is a counter transition only; no physical range is touched.
+reserve_count = <$256>
+free_before_reserve = deref(free_pages_ref)
+reserved_before = deref(reserved_pages_ref)
+
+store(free_pages_ref, free_before_reserve - reserve_count)
+store(reserved_pages_ref, reserved_before + reserve_count)
+
+# Allocate 128 pages from the remaining free-page count.
+allocation_count = <$128>
+free_before_allocate = deref(free_pages_ref)
+allocated_before = deref(allocated_pages_ref)
+
+store(free_pages_ref, free_before_allocate - allocation_count)
+store(allocated_pages_ref, allocated_before + allocation_count)
+
+# Return 32 pages from the allocated pool to the free pool.
+release_count = <$32>
+free_before_release = deref(free_pages_ref)
+allocated_before_release = deref(allocated_pages_ref)
+
+store(free_pages_ref, free_before_release + release_count)
+store(allocated_pages_ref, allocated_before_release - release_count)
+
+# Snapshot and accounting invariant:
+# total_pages == free_pages + reserved_pages + allocated_pages
+total_snapshot = deref(total_pages_ref)
+free_snapshot = deref(free_pages_ref)
+reserved_snapshot = deref(reserved_pages_ref)
+allocated_snapshot = deref(allocated_pages_ref)
+accounted_pages = free_snapshot + reserved_snapshot + allocated_snapshot
+accounted_bytes = accounted_pages * page_size_bytes
+
+# Expected final counters:
+# total_pages     = 65536
+# free_pages      = 65280
+# reserved_pages  = 256
+# allocated_pages = 96
+# accounted_bytes = 268435456 (256 MiB)
+
+# IMPORTANT LIMITS:
+# - No physical addresses, page-frame database, bitmap, or free-list.
+# - No bounds/underflow checks are demonstrated by this prototype.
+# - No page allocation, release, mapping, TLB operation, or firmware map parsing.
+# - The arithmetic demonstrates bookkeeping semantics only.
