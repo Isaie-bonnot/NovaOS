@@ -22,7 +22,7 @@ make check
 This runs:
 - required-file and repository-structure checks;
 - local Markdown link and roadmap-reference validation;
-- unit tests for the documentation checker.
+- unit tests for the documentation-link checker and repository structure checker.
 
 To run only the tooling unit tests:
 
