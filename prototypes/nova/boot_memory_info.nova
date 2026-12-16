@@ -1,0 +1,32 @@
+# Nested NOVA boot-memory information layout.
+# This validates a nested record's logical layout only.
+# It is not yet a UEFI ABI or a real firmware handoff structure.
+
+type UefiMemoryRegion {
+    kind: u32
+    physical_base: u64
+    length: u64
+    attributes: u64
+}
+
+type NovaBootMemoryInfo {
+    descriptor_size: u64
+    descriptor_version: u32
+    region_count: u32
+    first_region: UefiMemoryRegion
+}
+
+boot_info_size = size_of(<@NovaBootMemoryInfo>)
+boot_info_alignment = align_of(<@NovaBootMemoryInfo>)
+
+descriptor_size_offset = offset_of(<@NovaBootMemoryInfo>, <@descriptor_size>)
+descriptor_version_offset = offset_of(<@NovaBootMemoryInfo>, <@descriptor_version>)
+region_count_offset = offset_of(<@NovaBootMemoryInfo>, <@region_count>)
+first_region_offset = offset_of(<@NovaBootMemoryInfo>, <@first_region>)
+
+first_region_size = field_size_of(<@NovaBootMemoryInfo>, <@first_region>)
+first_region_alignment = field_align_of(<@NovaBootMemoryInfo>, <@first_region>)
+
+nested_base_offset = offset_of(<@UefiMemoryRegion>, <@physical_base>)
+nested_base_size = field_size_of(<@UefiMemoryRegion>, <@physical_base>)
+nested_base_alignment = field_align_of(<@UefiMemoryRegion>, <@physical_base>)
