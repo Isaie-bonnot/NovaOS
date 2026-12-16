@@ -42,7 +42,7 @@ $(EFI_OBJECT): $(BUILD_DIR)/main.o
 $(EFI_IMAGE): $(EFI_OBJECT)
 	$(EFI_OBJCOPY) -j .text -j .sdata -j .data -j .dynamic \
 		-j .dynsym -j .rel -j .rela -j .reloc \
-		--target=efi-app-x86_64 $< $@
+		-I elf64-x86-64 -O efi-app-x86_64 $< $@
 
 run-uefi-x86_64: efi-x86_64
 	bash tools/run_uefi_qemu.sh
