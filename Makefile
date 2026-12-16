@@ -47,8 +47,11 @@ $(EFI_IMAGE): $(EFI_OBJECT)
 run-uefi-x86_64: efi-x86_64
 	bash tools/run_uefi_qemu.sh
 
-check: check-docs
+check: check-docs test
 	python3 tools/check_structure.py
+
+test:
+	python3 -m unittest discover -s tests -v
 
 check-docs:
 	python3 tools/check_docs.py
