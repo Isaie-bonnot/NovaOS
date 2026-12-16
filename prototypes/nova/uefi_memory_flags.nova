@@ -1,0 +1,75 @@
+# NOVA UEFI memory metadata: field references and bit operations.
+# This is an interpreter-level prototype, not a real UEFI memory map.
+
+type UefiMemoryRegion {
+    kind: u32
+    physical_base: u64
+    length: u64
+    attributes: u64
+}
+
+type NovaBootMemoryInfo {
+    descriptor_size: u64
+    descriptor_version: u32
+    region_count: u32
+    first_region: UefiMemoryRegion
+}
+
+boot_info = NovaBootMemoryInfo {
+    descriptor_size = <$48>
+    descriptor_version = <$1>
+    region_count = <$1>
+    first_region = UefiMemoryRegion {
+        kind = <$7>
+        physical_base = <$1048576>
+        length = <$2097152>
+        attributes = <$0>
+    }
+}
+
+# Obtain a typed pointer to the outer structure, then descend into a nested field.
+boot_info_pointer = ref_as(boot_info, <@NovaBootMemoryInfo>)
+region_pointer = field_ref(boot_info_pointer, <@first_region>)
+attributes_pointer = field_ref(region_pointer, <@attributes>)
+
+# Read and update one field without replacing the complete nested structure.
+attributes_before = deref(attributes_pointer)
+attributes_with_bit_3 = bit_set(attributes_before, <$3>)
+store(attributes_pointer, attributes_with_bit_3)
+attributes_after_set = deref(attributes_pointer)
+
+# Test, clear and toggle individual bits.
+bit_3_is_set = bit_test(attributes_after_set, <$3>)
+attributes_without_bit_3 = bit_clear(attributes_after_set, <$3>)
+attributes_after_toggle = bit_toggle(attributes_without_bit_3, <$1>)
+store(attributes_pointer, attributes_after_toggle)
+
+# Extract a 4-bit field starting at bit 8, then replace it with value 5.
+field_before = extract_bits(deref(attributes_pointer), <$8>, <$4>)
+attributes_after_insert = insert_bits(
+    deref(attributes_pointer),
+    <$8>,
+    <$4>,
+    <$5>
+)
+store(attributes_pointer, attributes_after_insert)
+field_after = extract_bits(deref(attributes_pointer), <$8>, <$4>)
+
+# Navigate to another nested field through field_ref.
+physical_base_pointer = field_ref(region_pointer, <@physical_base>)
+physical_base = deref(physical_base_pointer)
+
+# A read-only view propagates constness through every field reference.
+boot_info_readonly = ref_const_as(boot_info, <@NovaBootMemoryInfo>)
+readonly_region = field_ref(boot_info_readonly, <@first_region>)
+readonly_attributes = field_ref(readonly_region, <@attributes>)
+readonly_attributes_value = deref(readonly_attributes)
+
+# The following must be rejected by NOVA because the field reference is read-only:
+# store(readonly_attributes, <$0>)
+
+# Bit indices and extracted/inserted field widths are checked against u64 bounds.
+# insert_bits also rejects a value that does not fit the selected field width.
+
+# IMPORTANT: attributes here are illustrative metadata bits only. This prototype
+# does not read firmware descriptors, access physical memory, or define real UEFI flags.
