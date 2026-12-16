@@ -19,7 +19,7 @@ EFI_OBJECT := $(BUILD_DIR)/BOOTX64.so
 EFI_IMAGE  := $(BUILD_DIR)/BOOTX64.EFI
 EFI_SOURCE := boot/uefi/main.c
 
-.PHONY: all efi-x86_64 run-uefi-x86_64 clean check
+.PHONY: all efi-x86_64 run-uefi-x86_64 clean check check-docs
 
 all: efi-x86_64
 
@@ -47,8 +47,11 @@ $(EFI_IMAGE): $(EFI_OBJECT)
 run-uefi-x86_64: efi-x86_64
 	bash tools/run_uefi_qemu.sh
 
-check:
+check: check-docs
 	python3 tools/check_structure.py
+
+check-docs:
+	python3 tools/check_docs.py
 
 clean:
 	rm -rf build
