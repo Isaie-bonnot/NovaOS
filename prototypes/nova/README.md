@@ -31,3 +31,15 @@ Demonstrates the current typed-reference API:
 The bootstrap's spelling is `Pointer_u32` / `ConstPointer_u32` (and corresponding names for other fixed-width integers or declared NOVA structures), not angle-bracket generic syntax such as `Pointer<u32>`.
 
 **Important limits:** all these references are symbolic interpreter values pointing to NOVA variables. They are not numeric addresses, do not access physical RAM or devices, and do not provide native pointer layout, pointer arithmetic, or a freestanding ABI. The layout prototypes also use the bootstrap's logical alignment model, not a platform ABI guarantee. The typed-pointer prototype has been authored against the inspected parser/semantic/runtime implementation, but has not been executed in this workflow.
+## uefi_memory_flags.nova
+
+Demonstrates the newer field-reference and fixed-width bit-operation features against nested boot-memory metadata:
+- field_ref(pointer, <@field>) creates a typed reference to a structure field;
+- field references can be chained through nested structures;
+- deref reads the selected field and store updates it without replacing the whole parent structure;
+- a ConstPointer_... produces read-only field references, so writes are rejected;
+- bit_test, bit_set, bit_clear, and bit_toggle inspect or change individual bits;
+- extract_bits and insert_bits read or replace a bounded bit range;
+- bit indices, field widths, and inserted values are checked against the fixed-width integer's capacity.
+
+The bit values in this example are illustrative only; they are not asserted to match actual UEFI memory-attribute definitions. This remains an interpreter prototype using symbolic references, not firmware access, physical memory access, or a native kernel implementation. It has been authored against the inspected NOVA implementation and tests, but has not been executed in this workflow.
