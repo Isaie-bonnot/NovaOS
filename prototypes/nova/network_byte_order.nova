@@ -39,8 +39,10 @@ source_port_roundtrip = byte_swap(deref(source_port_pointer))
 
 # Signed values are supported too; the bit pattern is swapped at the declared width
 # and then interpreted again as a signed two's-complement value.
-signed_sample = <$-2>
-swapped_signed_sample = byte_swap(signed_sample)
+fn swap_signed(value: i16) returns i16 {
+    result byte_swap(value)
+}
+swapped_signed_sample = swap_signed(<$-2>)
 
 # IMPORTANT: this prototype demonstrates integer byte swapping only.
 # It does not serialize a packet, access a NIC, or define the network wire ABI.
