@@ -30,7 +30,7 @@ To run only the tooling unit tests:
 make test
 ```
 
-These checks validate repository tooling and documentation. The GitHub Actions workflow also installs GNU-EFI and attempts a real x86-64 EFI build on every push and pull request. It checks that the result is a PE32+ x86-64 EFI application and uploads the EFI file with a provenance manifest (commit, run ID, build time, tool versions, and SHA-256 digest) for seven days. A successful build does not prove that the application boots in firmware or loads a kernel.
+These checks validate repository tooling and documentation. The GitHub Actions workflow also installs GNU-EFI and attempts a real x86-64 EFI build on every push and pull request. It checks that the result is a PE32+ x86-64 EFI application, then separately launches a test-only build under QEMU + OVMF to verify firmware-to-application execution. It uploads the normal EFI file with a provenance manifest (commit, run ID, build time, tool versions, and SHA-256 digest) for seven days. These checks do not prove that the normal application has been visually inspected on a physical display or that NovaOS loads a kernel.
 
 ## Build the UEFI application
 
