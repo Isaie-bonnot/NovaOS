@@ -35,6 +35,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [x] Define NovaOS-side NOVA compiler integration acceptance gates (design/checklist only: docs/NOVA_KERNEL_INTEGRATION.md).
 - [ ] Define x86-64 freestanding target and object output.
 - [ ] Specify and test ABI, data layout, and fixed-width types.
+- [x] Add an interpreter-level NOVA prototype for explicit fixed-width byte swapping in network metadata (not native serialization).
 - [x] Draft kernel internal interface contracts (design only: docs/KERNEL_INTERNAL_INTERFACES.md).
 - [x] Draft user-space ABI requirements (design only: docs/USERSPACE_ABI_DESIGN.md).
 - [ ] Compile and link a minimal NOVA freestanding program.
@@ -91,4 +92,4 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## Current focus
 
-Manually verify the normal EFI application's visible console output and return to firmware. In parallel, use docs/NOVA_KERNEL_INTEGRATION.md as the acceptance gate for the NOVA compiler; do not begin a kernel implementation until its freestanding target, object output, ABI, and data layout are demonstrated. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Manually verify the normal EFI application's visible console output and return to firmware. A NOVA byte-order prototype now demonstrates explicit conversion of fixed-width network-header fields, but native serialization and NIC access remain unimplemented. In parallel, use docs/NOVA_KERNEL_INTEGRATION.md as the acceptance gate for the NOVA compiler; do not begin a kernel implementation until its freestanding target, object output, ABI, and data layout are demonstrated. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
