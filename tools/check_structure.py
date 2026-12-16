@@ -15,6 +15,10 @@ REQUIRED_FILES = (
     "boot/uefi/main.c",
     "boot/uefi/README.md",
     "tools/run_uefi_qemu.sh",
+    "tools/check_docs.py",
+    "tests/test_check_docs.py",
+    "docs/BOOT_MANAGER_DESIGN.md",
+    "docs/TESTING_STRATEGY.md",
 )
 
 missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
