@@ -48,6 +48,15 @@ jobs:
       - name: Execute UEFI application in QEMU + OVMF
         run: make test-uefi-qemu
 
+      - name: Upload QEMU diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: novaos-qemu-failure-logs
+          path: build/qemu-test/*.log
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Verify EFI artifact format
         run: |
           test -s build/x86_64/BOOTX64.EFI
