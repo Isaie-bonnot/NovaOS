@@ -103,3 +103,13 @@ The following remain unverified and are therefore blocked:
 - Any ABI change affecting boot structures or kernel entry must be recorded in both repositories before the integration test is updated.
 
 Never invent NOVA syntax or claim support based only on a roadmap item. Ask the compiler implementation for an artifact and a test result.
+
+## 9. Fixed-width byte-order operations
+
+The current NOVA bootstrap exposes `byte_swap(value)` for fixed-width signed and unsigned integers. NovaOS may use this primitive when decoding or encoding protocol fields, but the operation must remain explicit at the boundary:
+- the input must retain a fixed-width type such as `u16`, `u32`, or `i16`;
+- the result must retain the exact same type;
+- signed values are byte-swapped at their declared width and reinterpreted using two's-complement representation;
+- tests must cover representative widths, signed values, and involution (swapping twice restores the original bit pattern).
+
+This primitive alone is not packet serialization, a network driver, or proof of the target machine's endianness. The compiler's native target representation and the protocol's byte order must still be specified and tested separately. NovaOS has an interpreter-level example in `prototypes/nova/network_byte_order.nova`; it is not native kernel code and has not been executed in this workflow.
