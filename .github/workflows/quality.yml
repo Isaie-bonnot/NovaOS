@@ -29,3 +29,23 @@ jobs:
 
       - name: Check UEFI runner shell syntax
         run: bash -n tools/run_uefi_qemu.sh
+
+  build-uefi:
+    name: Build x86-64 UEFI application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install GNU-EFI toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential gnu-efi binutils make
+
+      - name: Build EFI application
+        run: make efi-x86_64
+
+      - name: Verify EFI artifact exists
+        run: |
+          test -s build/x86_64/BOOTX64.EFI
+          file build/x86_64/BOOTX64.EFI
