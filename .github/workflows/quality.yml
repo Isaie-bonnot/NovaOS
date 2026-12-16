@@ -21,5 +21,8 @@ jobs:
       - name: Check required project files
         run: python tools/check_structure.py
 
+      - name: Check local documentation links
+        run: python tools/check_docs.py
+
       - name: Check UEFI runner shell syntax
         run: bash -n tools/run_uefi_qemu.sh
