@@ -19,7 +19,7 @@ EFI_OBJECT := $(BUILD_DIR)/BOOTX64.so
 EFI_IMAGE  := $(BUILD_DIR)/BOOTX64.EFI
 EFI_SOURCE := boot/uefi/main.c
 
-.PHONY: all efi-x86_64 run-uefi-x86_64 clean check check-docs
+.PHONY: all efi-x86_64 run-uefi-x86_64 clean check check-docs test
 
 all: efi-x86_64
 
