@@ -51,6 +51,7 @@ The EFI program does not load a kernel. The boot protocol, boot manager, kernel,
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)
+- [NOVA kernel integration gate](docs/NOVA_KERNEL_INTEGRATION.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Engineering decisions](docs/DECISIONS.md)
 - [UEFI bootstrap notes](boot/uefi/README.md)
