@@ -90,4 +90,4 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## Current focus
 
-Run the EFI application under QEMU/OVMF to complete M1, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Manually verify the normal EFI application's visible console output and return to firmware, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
