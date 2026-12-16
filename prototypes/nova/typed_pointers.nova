@@ -1,0 +1,48 @@
+# NOVA typed-pointer prototype for NovaOS metadata.
+# This uses the current bootstrap's symbolic references, not native addresses.
+
+type NovaBootMemoryInfo {
+    descriptor_size: u64
+    descriptor_version: u32
+    region_count: u32
+}
+
+boot_info = NovaBootMemoryInfo {
+    descriptor_size = <$48>
+    descriptor_version = <$1>
+    region_count = <$3>
+}
+
+# A mutable typed pointer to a NOVA structure.
+boot_info_pointer = ref_as(boot_info, <@NovaBootMemoryInfo>)
+boot_info_snapshot = deref(boot_info_pointer)
+
+# A read-only typed pointer to the same structure.
+boot_info_view = ref_const_as(boot_info, <@NovaBootMemoryInfo>)
+
+# The function signature preserves the pointee type.
+fn inspect_boot_info(view: ConstPointer_NovaBootMemoryInfo) returns NovaBootMemoryInfo {
+    result deref(view)
+}
+
+inspected_boot_info = inspect_boot_info(boot_info_view)
+
+# A fixed-width integer pointer preserves u64 through dereference and store.
+free_pages = <$256>
+free_pages_pointer = ref_as(free_pages, <@u64>)
+
+fn read_free_pages(pointer: Pointer_u64) returns u64 {
+    result deref(pointer)
+}
+
+free_pages_before = read_free_pages(free_pages_pointer)
+store(free_pages_pointer, <$255>)
+free_pages_after = deref(free_pages_pointer)
+
+# Type-safety examples (intentionally not executed here):
+# - Pointer_u64 must not be passed where Pointer_u32 is expected.
+# - ConstPointer_NovaBootMemoryInfo must not be passed to a mutable Pointer parameter.
+# - store(free_pages_pointer, <@not_a_number>) is rejected.
+#
+# These are interpreter-level symbolic references. They are not native pointers,
+# numeric addresses, physical-memory access, or a freestanding kernel ABI.
