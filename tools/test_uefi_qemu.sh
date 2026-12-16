@@ -44,6 +44,7 @@ QEMU_LOG="$ROOT_DIR/build/qemu-test/qemu.log"
 set +e
 timeout 20s qemu-system-x86_64 \
     -machine q35 \
+    -cpu max \
     -m 256M \
     -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
     -drive if=pflash,format=raw,file="$VARS_COPY" \
