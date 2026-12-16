@@ -20,6 +20,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Read and normalize the UEFI memory map.
 - [ ] Define framebuffer and platform-information records.
 - [ ] Define kernel image format and entry ABI.
+- [x] Draft boot manager lifecycle and validation requirements (design only: docs/BOOT_MANAGER_DESIGN.md).
 - [ ] Load and validate a separate kernel image.
 - [ ] Add host-side protocol validation tests.
 
@@ -76,9 +77,10 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Implement installer and update strategy.
 - [x] Draft installer and update architecture (design only: docs/INSTALLER_AND_UPDATE_DESIGN.md).
 - [ ] Security review and test coverage.
+- [x] Draft layered testing strategy and CI acceptance criteria (design only: docs/TESTING_STRATEGY.md).
 - [ ] Versioned development releases.
 - [ ] Evaluate NOVA compiler self-hosting when technically viable.
 
 ## Current focus
 
-Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, and installer documents are design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, and testing documents are design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
