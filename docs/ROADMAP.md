@@ -15,6 +15,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Display a firmware-console message.
 - [ ] Run it in a UEFI virtual machine.
 - [ ] Document a repeatable test.
+- [x] Draft a boot verification matrix (planning only: docs/BOOT_TEST_MATRIX.md).
 
 ## M2 — Boot protocol and kernel loading
 - [x] Draft a versioned, language-neutral boot handoff specification.
@@ -81,8 +82,9 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Security review and test coverage.
 - [x] Draft layered testing strategy and CI acceptance criteria (design only: docs/TESTING_STRATEGY.md).
 - [ ] Versioned development releases.
+- [x] Draft release provenance and release-gate policy (design only: docs/RELEASE_ENGINEERING.md).
 - [ ] Evaluate NOVA compiler self-hosting when technically viable.
 
 ## Current focus
 
-Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, and testing documents are design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
