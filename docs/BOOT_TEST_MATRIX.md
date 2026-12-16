@@ -19,7 +19,7 @@ The current EFI program prints a short firmware-console message and returns succ
 
 | Case | Setup | Expected observation | Status |
 |---|---|---|---|
-| M1-01 | Build EFI application with GNU-EFI | EFI image is produced | Not run / not verified |
+| M1-01 | Build EFI application with GNU-EFI | EFI image is produced | **Passed** in GitHub Actions run 71 (commit `b4acdc1`) |
 | M1-02 | Launch image in QEMU + OVMF | Firmware starts the application | Not run / not verified |
 | M1-03 | Observe firmware console | Expected NovaOS bootstrap text appears | Not run / not verified |
 | M1-04 | Application returns | Control returns to firmware or boot manager | Not run / not verified |
