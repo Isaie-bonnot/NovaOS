@@ -1,0 +1,19 @@
+# NOVA prototype: symbolic references for future memory accounting.
+# This is an interpreter-level simulation, NOT a physical page allocator.
+
+page_size = <$4096>
+free_bytes = <$1048576>
+reserved_bytes = <$0>
+
+free_bytes_ref = ref(free_bytes)
+reserved_bytes_ref = ref(reserved_bytes)
+
+free_before = deref(free_bytes_ref)
+store(free_bytes_ref, free_before - page_size)
+
+reserved_after = deref(reserved_bytes_ref)
+store(reserved_bytes_ref, reserved_after + page_size)
+
+free_after = deref(free_bytes_ref)
+reserved_final = deref(reserved_bytes_ref)
+accounted_total = free_after + reserved_final
