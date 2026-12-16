@@ -44,8 +44,8 @@ The following directories describe the intended architecture; not all are implem
 - [x] GNU-EFI compilation verified in GitHub Actions.
 - [x] Output checked as a PE32+ x86-64 EFI application.
 - [x] Build artifact uploaded by CI for seven days.
-- [ ] Launch under QEMU + OVMF and observe the firmware-console message.
-- [ ] Confirm return to firmware after the application exits.
+- [x] Launch a test-only build under QEMU + OVMF and reach the application marker (CI smoke test).
+- [ ] Visually verify the firmware-console message and normal return to firmware.
 
 The EFI program does not load a kernel. The boot protocol, boot manager, kernel, memory management, and desktop are still design or future implementation work.
 
