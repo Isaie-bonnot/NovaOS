@@ -1,0 +1,37 @@
+# NovaOS memory-layout prototype in NOVA.
+# This uses only capabilities documented in the NOVA bootstrap.
+# It describes layouts; it does not access physical memory.
+
+type UefiMemoryRegion {
+    kind: u32
+    physical_base: u64
+    length: u64
+    attributes: u64
+}
+
+type PhysicalPageDescriptor {
+    physical_address: u64
+    flags: u64
+}
+
+type KernelMemorySummary {
+    total_bytes: u64
+    usable_bytes: u64
+    reserved_bytes: u64
+}
+
+# Query the logical layout computed by the current NOVA bootstrap.
+uefi_region_size = size_of(<@UefiMemoryRegion>)
+uefi_region_alignment = align_of(<@UefiMemoryRegion>)
+uefi_region_base_offset = offset_of(<@UefiMemoryRegion>, <@physical_base>)
+uefi_region_length_offset = offset_of(<@UefiMemoryRegion>, <@length>)
+uefi_region_attributes_offset = offset_of(<@UefiMemoryRegion>, <@attributes>)
+
+page_descriptor_size = size_of(<@PhysicalPageDescriptor>)
+page_descriptor_alignment = align_of(<@PhysicalPageDescriptor>)
+page_flags_offset = offset_of(<@PhysicalPageDescriptor>, <@flags>)
+
+memory_summary_size = size_of(<@KernelMemorySummary>)
+memory_summary_alignment = align_of(<@KernelMemorySummary>)
+memory_summary_usable_offset = offset_of(<@KernelMemorySummary>, <@usable_bytes>)
+memory_summary_reserved_offset = offset_of(<@KernelMemorySummary>, <@reserved_bytes>)
