@@ -39,8 +39,8 @@ VARS_COPY="$ROOT_DIR/build/qemu-test/OVMF_VARS.fd"
 cp "$OVMF_VARS_TEMPLATE" "$VARS_COPY"
 
 printf 'Launching the test-only EFI application under QEMU + OVMF...\n'
-objdump -D -Mintel --start-address=0x5b50 --stop-address=0x5ba0 "$EFI_IMAGE" || true
 QEMU_LOG="$ROOT_DIR/build/qemu-test/qemu.log"
+SERIAL_LOG="$ROOT_DIR/build/qemu-test/serial.log"
 set +e
 timeout 20s qemu-system-x86_64 \
     -machine q35 \
@@ -53,7 +53,7 @@ timeout 20s qemu-system-x86_64 \
     -device usb-storage,drive=esp,bootindex=1 \
     -net none \
     -display none \
-    -serial stdio \
+    -serial "file:$SERIAL_LOG" \
     -monitor none \
     -no-reboot \
     -d int,guest_errors -D "$QEMU_LOG" \
@@ -62,6 +62,7 @@ status=$?
 set -e
 
 if [[ "$status" -ne "$EXPECTED_QEMU_EXIT" ]]; then
+    if [[ -f "$SERIAL_LOG" ]]; then tail -n 40 "$SERIAL_LOG" >&2; fi
     if [[ -f "$QEMU_LOG" ]]; then tail -n 80 "$QEMU_LOG" >&2; fi
     fail "expected QEMU debug-exit status $EXPECTED_QEMU_EXIT, received $status (timeout is 124)."
 fi
