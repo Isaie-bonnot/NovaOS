@@ -15,13 +15,19 @@ This is useful for checking the intended layout of data structures before a nati
 
 Demonstrates `ref`, `deref`, and `store` by updating free/reserved byte counters through symbolic references.
 
-**Important limits:** these are interpreter-level prototypes. They do not access physical RAM, parse a firmware memory map, allocate physical pages, or produce native code. NOVA's current references are symbolic references to variables in interpreter scopes, not numerical addresses or hardware pointers. Layout calculations use the bootstrap's logical natural-alignment rules and are not yet a native ABI guarantee.
-
-
 ## const_pointer.nova
 
-Demonstrates the bootstrap's `ref_const(variable)` operation and the `ConstPointer` parameter type. The receiving function can read the referenced value with `deref`, while `store` requires a mutable `Pointer`. A separate mutable reference is included to contrast the two behaviours.
+Demonstrates `ref_const(variable)` and the `ConstPointer` parameter type. The receiving function can read the referenced value with `deref`, while `store` requires a mutable `Pointer`.
 
-The example intentionally does not attempt to write through a `ConstPointer`, because that operation is rejected by NOVA's semantic checks and runtime.
+## typed_pointers.nova
 
-**Important limits:** `ConstPointer` is currently an interpreter-level, symbolic reference with read-only enforcement. It is not a machine address, does not provide physical-memory access, and does not yet establish native pointer layout, lifetime guarantees, or a freestanding ABI. The prototype has been authored against the inspected implementation but has not been executed in this workflow.
+Demonstrates the current typed-reference API:
+- `ref_as(variable, <@u64>)` creates a mutable reference with type `Pointer_u64`;
+- `ref_const_as(variable, <@NovaBootMemoryInfo>)` creates a read-only reference with type `ConstPointer_NovaBootMemoryInfo`;
+- `deref` preserves the pointee type;
+- function parameters can require an exact pointee type;
+- `store` checks the value against the pointee type, including fixed-width integer bounds and structured NOVA types.
+
+The bootstrap's spelling is `Pointer_u32` / `ConstPointer_u32` (and corresponding names for other fixed-width integers or declared NOVA structures), not angle-bracket generic syntax such as `Pointer<u32>`.
+
+**Important limits:** all these references are symbolic interpreter values pointing to NOVA variables. They are not numeric addresses, do not access physical RAM or devices, and do not provide native pointer layout, pointer arithmetic, or a freestanding ABI. The layout prototypes also use the bootstrap's logical alignment model, not a platform ABI guarantee. The typed-pointer prototype has been authored against the inspected parser/semantic/runtime implementation, but has not been executed in this workflow.
