@@ -24,5 +24,8 @@ jobs:
       - name: Check local documentation links
         run: python tools/check_docs.py
 
+      - name: Run tooling unit tests
+        run: python -m unittest discover -s tests -v
+
       - name: Check UEFI runner shell syntax
         run: bash -n tools/run_uefi_qemu.sh
