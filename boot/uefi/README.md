@@ -47,12 +47,14 @@ A successful run should display:
 - Firmware entry: OK
 - Kernel loading: not implemented yet
 
-The GNU-EFI compilation and EFI artifact-format check run automatically in GitHub Actions. The QEMU/OVMF launch remains a separate manual test; it is **not claimed as passed** until the firmware has actually launched the application and its output has been observed.
+The GNU-EFI compilation, EFI artifact-format check, and a test-only QEMU/OVMF firmware launch run automatically in GitHub Actions. The automated launch test has passed. The normal interactive QEMU run remains useful for visually checking the console text, which CI does not assert.
 
 ## Automated QEMU execution check
 
-The CI workflow also runs `make test-uefi-qemu`. This builds a separate test-only copy of the EFI application and uses QEMU's `isa-debug-exit` device as an execution marker. The marker is compiled only when `NOVAOS_QEMU_TEST` is defined; it is not present in the normal EFI application. This checks that OVMF reaches the application, not that a physical display shows the console text.
+The CI workflow also runs `make test-uefi-qemu`. This builds a separate test-only copy of the EFI application and uses QEMU's `isa-debug-exit` device as an execution marker. The marker is compiled only when `NOVAOS_QEMU_TEST` is defined; it is not present in the normal EFI application. This checks that OVMF reaches the application and that the initialization and console-output calls complete. It does not assert the exact text rendered on a physical display.
+
+QEMU uses the emulator's `max` CPU model so it exposes the instruction features used by the distribution-provided GNU-EFI libraries. This is a test-environment setting, not a finalized minimum CPU requirement for NovaOS hardware support.
 
 ## Scope
 
-This milestone verifies only that UEFI can launch the NovaOS EFI application and that the firmware console works. Kernel loading, memory-map handoff, and hardware initialization are future work.
+The automated milestone verifies firmware launch and completion of the firmware-console API calls. Visual confirmation of the displayed text remains a manual check. Kernel loading, memory-map handoff, and hardware initialization are future work.
