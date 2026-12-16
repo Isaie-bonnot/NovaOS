@@ -6,6 +6,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [x] Establish repository structure and project documentation.
 - [x] Record the kernel, firmware, and CPU-target decisions.
 - [x] Record NOVA as the primary system language.
+- [x] Add local Markdown link validation to the developer and CI checks.
 - [ ] Confirm the initial license.
 
 ## M1 — UEFI proof of life (x86-64)
