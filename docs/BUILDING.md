@@ -54,6 +54,14 @@ make run-uefi-x86_64
 
 The helper uses QEMU and OVMF, puts the executable at the standard removable-media path, and starts the virtual machine without networking. If the OVMF files are not in common Debian/Ubuntu locations, set `OVMF_CODE` and `OVMF_VARS` to their paths. See [the UEFI notes](../boot/uefi/README.md).
 
+## Automated firmware execution smoke test
+
+```sh
+make test-uefi-qemu
+```
+
+This builds a separate test-only EFI application and launches it with QEMU + OVMF. The test variant writes to QEMU's `isa-debug-exit` device after its firmware-console calls; the normal `BOOTX64.EFI` does not contain this test hook. A successful test therefore verifies that firmware reached the NovaOS application, but does not yet verify visible console output on a physical display.
+
 ## Clean
 
 ```sh
