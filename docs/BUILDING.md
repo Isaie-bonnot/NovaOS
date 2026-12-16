@@ -60,7 +60,7 @@ The helper uses QEMU and OVMF, puts the executable at the standard removable-med
 make test-uefi-qemu
 ```
 
-This builds a separate test-only EFI application and launches it with QEMU + OVMF. The test variant writes to QEMU's `isa-debug-exit` device after its firmware-console calls; the normal `BOOTX64.EFI` does not contain this test hook. A successful test therefore verifies that firmware reached the NovaOS application, but does not yet verify visible console output on a physical display.
+This builds a separate test-only EFI application and launches it with QEMU + OVMF. The test variant writes to QEMU's `isa-debug-exit` device immediately on firmware entry, before library initialization; the normal `BOOTX64.EFI` does not contain this test hook. A successful test therefore verifies that firmware reached the NovaOS application, but does not yet verify visible console output on a physical display.
 
 ## Clean
 
