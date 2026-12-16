@@ -53,3 +53,13 @@ Demonstrates explicit byte-order conversion for fixed-width network metadata:
 - illustrates that byte swapping is an explicit conversion, not automatic host-endian detection.
 
 This is an interpreter-level example only. It does not serialize a byte array, transmit a packet, access a NIC, or define the native network ABI. The NOVA compiler's byte-swap implementation and tests were inspected, but this NovaOS prototype has not been executed in this workflow.
+
+## network_header_decode.nova
+
+Demonstrates a read-only, typed field-decoding function for network metadata:
+- accepts a `ConstPointer_NetworkHeaderWire`;
+- obtains typed field references with `field_ref`;
+- reads each fixed-width field without modifying the input;
+- applies `byte_swap` and returns a separate host-order structure.
+
+The fixture uses already-populated integer fields. It is **not** a raw byte-buffer parser: NOVA's current bootstrap has not yet demonstrated byte-buffer cursor reads, bounds-checked binary decoding, packet reception, or a native network ABI. This prototype has been authored against the inspected language features, but has not been executed in this workflow.
