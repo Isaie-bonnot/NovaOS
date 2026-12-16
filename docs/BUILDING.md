@@ -13,10 +13,28 @@ sudo apt update
 sudo apt install build-essential gnu-efi binutils make python3 qemu-system-x86 ovmf
 ```
 
-## Validate and build
+## Validate the repository
 
 ```sh
 make check
+```
+
+This runs:
+- required-file and repository-structure checks;
+- local Markdown link and roadmap-reference validation;
+- unit tests for the documentation checker.
+
+To run only the tooling unit tests:
+
+```sh
+make test
+```
+
+These checks validate repository tooling and documentation. They do not prove that the UEFI application builds or boots.
+
+## Build the UEFI application
+
+```sh
 make efi-x86_64
 ```
 
