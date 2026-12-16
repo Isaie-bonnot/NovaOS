@@ -47,7 +47,7 @@ A successful run should display:
 - Firmware entry: OK
 - Kernel loading: not implemented yet
 
-This test has been automated in the repository, but it is **not claimed as passed** until it has actually been run on a host with GNU-EFI, QEMU, and OVMF installed.
+The GNU-EFI compilation and EFI artifact-format check run automatically in GitHub Actions. The QEMU/OVMF launch remains a separate manual test; it is **not claimed as passed** until the firmware has actually launched the application and its output has been observed.
 
 ## Scope
 
