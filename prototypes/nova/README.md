@@ -43,3 +43,13 @@ Demonstrates the newer field-reference and fixed-width bit-operation features ag
 - bit indices, field widths, and inserted values are checked against the fixed-width integer's capacity.
 
 The bit values in this example are illustrative only; they are not asserted to match actual UEFI memory-attribute definitions. This remains an interpreter prototype using symbolic references, not firmware access, physical memory access, or a native kernel implementation. It has been authored against the inspected NOVA implementation and tests, but has not been executed in this workflow.
+
+## network_byte_order.nova
+
+Demonstrates explicit byte-order conversion for fixed-width network metadata:
+- accesses individual fields through typed `field_ref` references;
+- applies `byte_swap` to `u16` and `u32` fields while preserving their types;
+- includes a typed signed `i16` example;
+- illustrates that byte swapping is an explicit conversion, not automatic host-endian detection.
+
+This is an interpreter-level example only. It does not serialize a byte array, transmit a packet, access a NIC, or define the native network ABI. The NOVA compiler's byte-swap implementation and tests were inspected, but this NovaOS prototype has not been executed in this workflow.
