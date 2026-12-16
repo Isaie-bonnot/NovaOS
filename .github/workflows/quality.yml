@@ -45,7 +45,15 @@ jobs:
       - name: Build EFI application
         run: make efi-x86_64
 
-      - name: Verify EFI artifact exists
+      - name: Verify EFI artifact format
         run: |
           test -s build/x86_64/BOOTX64.EFI
-          file build/x86_64/BOOTX64.EFI
+          file build/x86_64/BOOTX64.EFI | grep -Eq 'PE32\\+ executable for EFI \\(application\\), x86-64'
+
+      - name: Upload EFI build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: novaos-uefi-x86_64
+          path: build/x86_64/BOOTX64.EFI
+          if-no-files-found: error
+          retention-days: 7
