@@ -62,7 +62,7 @@ accounted_bytes = accounted_pages * page_size_bytes
 
 # Expected final counters:
 # total_pages     = 65536
-# free_pages      = 65280
+# free_pages      = 65184
 # reserved_pages  = 256
 # allocated_pages = 96
 # accounted_bytes = 268435456 (256 MiB)
