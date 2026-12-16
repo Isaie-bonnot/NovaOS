@@ -46,7 +46,7 @@ fn decode_network_header(view: ConstPointer_NetworkHeaderWire) returns NetworkHe
 wire_header = NetworkHeaderWire {
     source_port = <$13330>
     destination_port = <$30806>
-    total_length = <$47115>
+    total_length = <$46635>
     flags = <$256>
     sequence_tag = <$2018915346>
 }
