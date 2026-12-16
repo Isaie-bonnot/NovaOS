@@ -19,6 +19,8 @@ REQUIRED_FILES = (
     "tests/test_check_docs.py",
     "docs/BOOT_MANAGER_DESIGN.md",
     "docs/TESTING_STRATEGY.md",
+    "docs/BOOT_TEST_MATRIX.md",
+    "docs/RELEASE_ENGINEERING.md",
 )
 
 missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
