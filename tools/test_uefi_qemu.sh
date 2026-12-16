@@ -45,10 +45,12 @@ timeout 20s qemu-system-x86_64 \
     -m 256M \
     -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
     -drive if=pflash,format=raw,file="$VARS_COPY" \
-    -drive format=raw,file=fat:rw:"$ESP_DIR" \
+    -drive if=none,id=esp,format=raw,file=fat:rw:"$ESP_DIR" \
+    -device qemu-xhci,id=xhci \
+    -device usb-storage,drive=esp,bootindex=1 \
     -net none \
     -display none \
-    -serial none \
+    -serial stdio \
     -monitor none \
     -no-reboot \
     -device isa-debug-exit,iobase=0xf4,iosize=0x04
