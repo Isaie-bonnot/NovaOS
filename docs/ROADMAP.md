@@ -12,10 +12,10 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [ ] Confirm the initial license.
 
 ## M1 — UEFI proof of life (x86-64)
-- [ ] Build a minimal x86-64 UEFI application.
+- [x] Build a minimal x86-64 UEFI application (GNU-EFI build verified in GitHub Actions).
 - [ ] Display a firmware-console message.
 - [ ] Run it in a UEFI virtual machine.
-- [ ] Document a repeatable test.
+- [x] Document a repeatable test (build and QEMU runner documented; firmware execution still pending).
 - [x] Draft a boot verification matrix (planning only: docs/BOOT_TEST_MATRIX.md).
 
 ## M2 — Boot protocol and kernel loading
@@ -88,4 +88,4 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## Current focus
 
-Validate M1 on QEMU/OVMF, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
+Run the EFI application under QEMU/OVMF to complete M1, then resolve the NOVA freestanding compiler requirements before implementing a kernel. Desktop, package-manager, installer, boot-manager, boot-test-matrix, testing, and release-engineering documents are planning/design drafts only; they are not implemented features. The boot protocol draft is also a design artifact, not working boot code.
