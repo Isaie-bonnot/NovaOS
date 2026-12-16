@@ -50,10 +50,28 @@ jobs:
           test -s build/x86_64/BOOTX64.EFI
           file build/x86_64/BOOTX64.EFI | grep -Eq 'PE32\+ executable for EFI \(application\), x86-64'
 
-      - name: Upload EFI build artifact
+      - name: Record build provenance
+        run: |
+          {
+            echo "repository=$GITHUB_REPOSITORY"
+            echo "commit=$GITHUB_SHA"
+            echo "workflow_run=$GITHUB_RUN_ID"
+            echo "build_time_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "target=x86_64-uefi"
+            echo "runner=$(uname -srvmo)"
+            echo "compiler=$(gcc --version | head -n 1)"
+            echo "linker=$(ld --version | head -n 1)"
+            echo "objcopy=$(objcopy --version | head -n 1)"
+            echo "artifact_sha256=$(sha256sum build/x86_64/BOOTX64.EFI | cut -d ' ' -f 1)"
+          } > build/provenance.txt
+          cat build/provenance.txt
+
+      - name: Upload EFI build artifact and provenance
         uses: actions/upload-artifact@v4
         with:
           name: novaos-uefi-x86_64
-          path: build/x86_64/BOOTX64.EFI
+          path: |
+            build/x86_64/BOOTX64.EFI
+            build/provenance.txt
           if-no-files-found: error
           retention-days: 7
