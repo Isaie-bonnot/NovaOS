@@ -1,9 +1,13 @@
 # NOVA prototypes
 
-These files are NOVA source examples intended to be run with the current NOVA bootstrap interpreter once that interpreter is available in the development environment.
+These files use only features documented by the current NOVA bootstrap. Run them with the NOVA interpreter from the NOVA repository when available.
 
 ## memory_layout.nova
 
-Defines fixed-width integer structures for a future UEFI memory map, physical-page descriptor, and kernel memory summary. It queries their logical size, alignment, and field offsets using the currently documented `size_of`, `align_of`, and `offset_of` intrinsics.
+Defines fixed-width integer structures for future UEFI memory-map and physical-page metadata. It queries logical size, alignment, and field offsets.
 
-**Important limits:** this is a layout prototype only. It does not read or write physical memory, parse a firmware memory map, allocate pages, or produce native code. The current bootstrap's layout rules are not yet a native ABI guarantee. Run it with the NOVA bootstrap and compare the reported values against the expected layout before treating them as a stable contract.
+## memory_bookkeeping.nova
+
+Demonstrates the new `ref`, `deref`, and `store` operations by updating free/reserved byte counters through symbolic references.
+
+**Important limits:** these are interpreter-level prototypes. They do not access physical RAM, parse a firmware memory map, allocate physical pages, or produce native code. NOVA's current references are symbolic references to variables in interpreter scopes, not numerical addresses or hardware pointers. Layout calculations are not yet a native ABI guarantee.
