@@ -1,0 +1,67 @@
+# NOVA network-header field decoder prototype.
+# Input: an already-populated NOVA structure containing wire-order integers.
+# This does NOT read a byte buffer or a network device.
+
+type NetworkHeaderWire {
+    source_port: u16
+    destination_port: u16
+    total_length: u16
+    flags: u16
+    sequence_tag: u32
+}
+
+type NetworkHeaderHost {
+    source_port: u16
+    destination_port: u16
+    total_length: u16
+    flags: u16
+    sequence_tag: u32
+}
+
+# A read-only typed view prevents the decoder from modifying its input.
+fn decode_network_header(view: ConstPointer_NetworkHeaderWire) returns NetworkHeaderHost {
+    source_port_field = field_ref(view, <@source_port>)
+    destination_port_field = field_ref(view, <@destination_port>)
+    length_field = field_ref(view, <@total_length>)
+    flags_field = field_ref(view, <@flags>)
+    sequence_field = field_ref(view, <@sequence_tag>)
+
+    source_port_host = byte_swap(deref(source_port_field))
+    destination_port_host = byte_swap(deref(destination_port_field))
+    total_length_host = byte_swap(deref(length_field))
+    flags_host = byte_swap(deref(flags_field))
+    sequence_host = byte_swap(deref(sequence_field))
+
+    result NetworkHeaderHost {
+        source_port = source_port_host
+        destination_port = destination_port_host
+        total_length = total_length_host
+        flags = flags_host
+        sequence_tag = sequence_host
+    }
+}
+
+# Example fixture: values are stored as if they were read as big-endian
+# fields on a little-endian host. They are illustrative, not a real packet.
+wire_header = NetworkHeaderWire {
+    source_port = <$13330>
+    destination_port = <$30806>
+    total_length = <$47115>
+    flags = <$256>
+    sequence_tag = <$2018915346>
+}
+
+wire_header_pointer = ref_const_as(wire_header, <@NetworkHeaderWire>)
+decoded_header = decode_network_header(wire_header_pointer)
+
+# Expected decoded values for this fixture:
+# source_port   = 4660   (0x1234)
+# destination   = 22136  (0x5678)
+# total_length  = 11190  (0x2BB6)
+# flags         = 1      (0x0001)
+# sequence_tag  = 305419896 (0x12345678)
+
+# IMPORTANT LIMITS:
+# - No byte-list input, offset cursor, bounds checking, or raw buffer parsing.
+# - No packet reception, NIC access, socket stack, or native ABI.
+# - This only converts fixed-width fields already represented as NOVA values.
