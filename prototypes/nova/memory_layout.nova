@@ -1,6 +1,6 @@
 # NovaOS memory-layout prototype in NOVA.
-# This uses only capabilities documented in the NOVA bootstrap.
-# It describes layouts; it does not access physical memory.
+# Uses only features documented by the current NOVA bootstrap.
+# Layout values are logical metadata, not physical memory access.
 
 type UefiMemoryRegion {
     kind: u32
@@ -20,18 +20,49 @@ type KernelMemorySummary {
     reserved_bytes: u64
 }
 
-# Query the logical layout computed by the current NOVA bootstrap.
+# Whole-structure layout.
 uefi_region_size = size_of(<@UefiMemoryRegion>)
 uefi_region_alignment = align_of(<@UefiMemoryRegion>)
-uefi_region_base_offset = offset_of(<@UefiMemoryRegion>, <@physical_base>)
-uefi_region_length_offset = offset_of(<@UefiMemoryRegion>, <@length>)
-uefi_region_attributes_offset = offset_of(<@UefiMemoryRegion>, <@attributes>)
 
 page_descriptor_size = size_of(<@PhysicalPageDescriptor>)
 page_descriptor_alignment = align_of(<@PhysicalPageDescriptor>)
-page_flags_offset = offset_of(<@PhysicalPageDescriptor>, <@flags>)
 
 memory_summary_size = size_of(<@KernelMemorySummary>)
 memory_summary_alignment = align_of(<@KernelMemorySummary>)
-memory_summary_usable_offset = offset_of(<@KernelMemorySummary>, <@usable_bytes>)
-memory_summary_reserved_offset = offset_of(<@KernelMemorySummary>, <@reserved_bytes>)
+
+# Per-field layout: size, alignment, and offset.
+region_kind_size = field_size_of(<@UefiMemoryRegion>, <@kind>)
+region_kind_alignment = field_align_of(<@UefiMemoryRegion>, <@kind>)
+region_kind_offset = offset_of(<@UefiMemoryRegion>, <@kind>)
+
+region_base_size = field_size_of(<@UefiMemoryRegion>, <@physical_base>)
+region_base_alignment = field_align_of(<@UefiMemoryRegion>, <@physical_base>)
+region_base_offset = offset_of(<@UefiMemoryRegion>, <@physical_base>)
+
+region_length_size = field_size_of(<@UefiMemoryRegion>, <@length>)
+region_length_alignment = field_align_of(<@UefiMemoryRegion>, <@length>)
+region_length_offset = offset_of(<@UefiMemoryRegion>, <@length>)
+
+region_attributes_size = field_size_of(<@UefiMemoryRegion>, <@attributes>)
+region_attributes_alignment = field_align_of(<@UefiMemoryRegion>, <@attributes>)
+region_attributes_offset = offset_of(<@UefiMemoryRegion>, <@attributes>)
+
+page_address_size = field_size_of(<@PhysicalPageDescriptor>, <@physical_address>)
+page_address_alignment = field_align_of(<@PhysicalPageDescriptor>, <@physical_address>)
+page_address_offset = offset_of(<@PhysicalPageDescriptor>, <@physical_address>)
+
+page_flags_size = field_size_of(<@PhysicalPageDescriptor>, <@flags>)
+page_flags_alignment = field_align_of(<@PhysicalPageDescriptor>, <@flags>)
+page_flags_offset = offset_of(<@PhysicalPageDescriptor>, <@flags>)
+
+summary_total_size = field_size_of(<@KernelMemorySummary>, <@total_bytes>)
+summary_total_alignment = field_align_of(<@KernelMemorySummary>, <@total_bytes>)
+summary_total_offset = offset_of(<@KernelMemorySummary>, <@total_bytes>)
+
+summary_usable_size = field_size_of(<@KernelMemorySummary>, <@usable_bytes>)
+summary_usable_alignment = field_align_of(<@KernelMemorySummary>, <@usable_bytes>)
+summary_usable_offset = offset_of(<@KernelMemorySummary>, <@usable_bytes>)
+
+summary_reserved_size = field_size_of(<@KernelMemorySummary>, <@reserved_bytes>)
+summary_reserved_alignment = field_align_of(<@KernelMemorySummary>, <@reserved_bytes>)
+summary_reserved_offset = offset_of(<@KernelMemorySummary>, <@reserved_bytes>)
