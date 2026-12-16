@@ -1,6 +1,6 @@
 # NovaOS Testing Strategy
 
-Status: design draft, not implemented as a complete test system.
+Status: partial implementation. Repository checks, tooling unit tests, GNU-EFI compilation, and a QEMU/OVMF firmware-entry smoke test run in CI; the broader kernel and NOVA test system remains a design.
 Purpose: define how NovaOS changes will be checked from host-side utilities through firmware boot and, later, kernel and user-space behavior.
 
 ## 1. Principles
@@ -50,7 +50,9 @@ No kernel NOVA source should be considered valid until the actual compiler accep
 
 ### Layer D — Firmware and emulator tests
 
-Use QEMU with OVMF for repeatable UEFI tests:
+The current CI pipeline builds the normal EFI application and launches a separate test-only build under QEMU + OVMF. A QEMU debug-exit marker after initialization and console-output calls confirms that firmware reached the application. This does not yet verify the exact text rendered on a physical display or kernel loading.
+
+Future tests should use QEMU with OVMF for:
 - firmware discovers and launches the EFI application;
 - expected console diagnostics appear;
 - missing or malformed configuration fails safely;
@@ -79,14 +81,19 @@ Physical hardware testing comes after emulator coverage. Maintain a small compat
 
 ## 3. CI pipeline
 
-The intended pipeline is staged:
+The current workflow implements:
 
-1. Checkout and repository checks.
-2. Host-side unit tests.
-3. Static analysis and formatting.
-4. Cross-compilation checks when the NOVA toolchain is available and pinned.
-5. UEFI image build when the required toolchain is installed.
-6. QEMU/OVMF boot tests on runners that support the required virtualization setup.
+1. Repository structure and documentation-link checks.
+2. Host-side unit tests for the repository tooling.
+3. Shell syntax checks for both UEFI runner scripts.
+4. GNU-EFI x86-64 compilation and PE32+ EFI artifact validation.
+5. QEMU/OVMF firmware-entry smoke test.
+6. Build provenance manifest and short-lived EFI artifact upload; QEMU logs are retained on failure.
+
+Future pipeline stages remain planned:
+- Cross-compilation checks when the NOVA toolchain is available and pinned.
+- Kernel and user-space integration tests.
+- Broader firmware, hardware, and compatibility coverage.
 
 Each stage must report its own result. If a runner cannot support nested virtualization or required firmware packages, mark that stage as unavailable rather than silently treating it as passed.
 
@@ -144,7 +151,7 @@ A feature is complete only when:
 Before a NOVA kernel exists:
 1. Keep the existing repository structure and shell checks passing.
 2. Add host-side tests for boot protocol and executable-format validators when those validators are implemented.
-3. Verify the current UEFI proof-of-life build and QEMU run on a suitable environment.
+3. Manually verify the normal UEFI application's visible console output and return to firmware; the automated QEMU entry smoke test already passes.
 4. Add a pinned NOVA compiler CI job only after its installation and target interface are documented.
 
 ## 9. Related specifications
