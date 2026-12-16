@@ -13,6 +13,7 @@ This roadmap describes intended milestones. A milestone is complete only when it
 
 ## M1 — UEFI proof of life (x86-64)
 - [x] Build a minimal x86-64 UEFI application (GNU-EFI build verified in GitHub Actions).
+- [x] Generate a CI provenance manifest and retain the EFI artifact for seven days.
 - [ ] Display a firmware-console message.
 - [ ] Run it in a UEFI virtual machine.
 - [x] Document a repeatable test (build and QEMU runner documented; firmware execution still pending).
