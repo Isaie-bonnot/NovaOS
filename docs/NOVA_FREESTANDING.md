@@ -65,3 +65,13 @@ A stage is complete only when it builds and has a reproducible test.
 - Do not invent NOVA source syntax before checking the actual language specification.
 - Do not claim NOVA kernel support until the compiler can produce and link the required freestanding binary.
 - Do not make the entire kernel depend on hosted libraries or firmware services.
+
+## 7. Explicit byte-order handling
+
+NOVA's fixed-width `byte_swap` primitive is useful for protocol and binary-format boundaries. NovaOS can use it in future NOVA network and storage code, provided that:
+- fields keep their declared fixed-width signed or unsigned type;
+- protocol byte order is stated explicitly rather than inferred from the host;
+- conversion occurs exactly once at each encode/decode boundary;
+- native target endianness and serialized byte-array behavior are verified by compiler and integration tests.
+
+The current NovaOS example is an interpreter-level prototype only. It does not serialize bytes, send packets, access a network device, or establish a native ABI.
