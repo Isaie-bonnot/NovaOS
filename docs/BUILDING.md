@@ -30,7 +30,7 @@ To run only the tooling unit tests:
 make test
 ```
 
-These checks validate repository tooling and documentation. They do not prove that the UEFI application builds or boots.
+These checks validate repository tooling and documentation. The GitHub Actions workflow also installs GNU-EFI and attempts a real x86-64 EFI build on every push and pull request. A successful build verifies the produced EFI artifact, but does not prove that it boots in firmware or loads a kernel.
 
 ## Build the UEFI application
 
