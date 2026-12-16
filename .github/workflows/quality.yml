@@ -28,7 +28,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Check UEFI runner shell syntax
-        run: bash -n tools/run_uefi_qemu.sh
+        run: bash -n tools/run_uefi_qemu.sh tools/test_uefi_qemu.sh
 
   build-uefi:
     name: Build x86-64 UEFI application
@@ -40,10 +40,13 @@ jobs:
       - name: Install GNU-EFI toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential gnu-efi binutils make
+          sudo apt-get install --yes build-essential gnu-efi binutils make qemu-system-x86 ovmf
 
       - name: Build EFI application
         run: make efi-x86_64
+
+      - name: Execute UEFI application in QEMU + OVMF
+        run: make test-uefi-qemu
 
       - name: Verify EFI artifact format
         run: |
