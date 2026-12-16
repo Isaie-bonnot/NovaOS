@@ -4,7 +4,7 @@
 
 **NovaOS** is an independent operating-system project built from scratch, with the long-term goal of using the **NOVA** programming language across its system software.
 
-> **Project status:** early bootstrap stage. The x86-64 UEFI application compiles successfully in GitHub Actions, but firmware execution has not yet been verified. NovaOS is not a bootable operating system.
+> **Project status:** early bootstrap stage. The x86-64 UEFI application compiles successfully, and a test-only build has been launched successfully by QEMU + OVMF in CI. The normal application has not yet had its visible console output manually checked, and NovaOS is not a bootable operating system.
 
 ## Vision
 
