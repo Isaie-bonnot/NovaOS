@@ -28,7 +28,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Check UEFI runner shell syntax
-        run: bash -n tools/run_uefi_qemu.sh tools/test_uefi_qemu.sh
+        run: bash -n tools/run_uefi_qemu.sh && bash -n tools/test_uefi_qemu.sh
 
   build-uefi:
     name: Build x86-64 UEFI application
