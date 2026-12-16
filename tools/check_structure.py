@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the initial NovaOS source tree contains its required files."""
+"""Check that the NovaOS source tree contains its required foundation files."""
 
 from pathlib import Path
 import sys
@@ -17,18 +17,30 @@ REQUIRED_FILES = (
     "tools/run_uefi_qemu.sh",
     "tools/check_docs.py",
     "tests/test_check_docs.py",
+    "tests/test_check_structure.py",
     "docs/BOOT_MANAGER_DESIGN.md",
     "docs/TESTING_STRATEGY.md",
     "docs/BOOT_TEST_MATRIX.md",
     "docs/RELEASE_ENGINEERING.md",
 )
 
-missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
 
-if missing:
-    print("NovaOS structure check failed:")
-    for name in missing:
-        print(f"  missing: {name}")
-    sys.exit(1)
+def find_missing_files(root=ROOT):
+    """Return required repository paths that are absent under root."""
+    return [name for name in REQUIRED_FILES if not (root / name).is_file()]
 
-print("NovaOS structure check passed.")
+
+def main():
+    missing = find_missing_files()
+    if missing:
+        print("NovaOS structure check failed:")
+        for name in missing:
+            print(f"  missing: {name}")
+        return 1
+
+    print("NovaOS structure check passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
