@@ -15,6 +15,7 @@ REQUIRED_FILES = (
     "boot/uefi/main.c",
     "boot/uefi/README.md",
     "tools/run_uefi_qemu.sh",
+    "tools/test_uefi_qemu.sh",
     "tools/check_docs.py",
     "tests/test_check_docs.py",
     "tests/test_check_structure.py",
