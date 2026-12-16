@@ -15,7 +15,8 @@ This roadmap describes intended milestones. A milestone is complete only when it
 - [x] Build a minimal x86-64 UEFI application (GNU-EFI build verified in GitHub Actions).
 - [x] Generate a CI provenance manifest and retain the EFI artifact for seven days.
 - [ ] Display a firmware-console message.
-- [ ] Run it in a UEFI virtual machine.
+- [x] Run a test-only build under QEMU + OVMF and verify firmware-to-application execution (CI smoke test).
+- [ ] Verify visible firmware-console output and normal return to firmware.
 - [x] Document a repeatable test (build and QEMU runner documented; firmware execution still pending).
 - [x] Draft a boot verification matrix (planning only: docs/BOOT_TEST_MATRIX.md).
 
