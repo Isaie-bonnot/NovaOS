@@ -1,0 +1,46 @@
+# NOVA byte-order conversion prototype for network metadata.
+# Demonstrates byte_swap on fixed-width integer fields.
+# Values are illustrative and do not represent a transmitted packet.
+
+type NetworkHeader {
+    source_port: u16
+    destination_port: u16
+    total_length: u16
+    sequence_tag: u32
+}
+
+header = NetworkHeader {
+    source_port = <$4660>
+    destination_port = <$22136>
+    total_length = <$1200>
+    sequence_tag = <$305419896>
+}
+
+header_pointer = ref_as(header, <@NetworkHeader>)
+source_port_pointer = field_ref(header_pointer, <@source_port>)
+destination_port_pointer = field_ref(header_pointer, <@destination_port>)
+length_pointer = field_ref(header_pointer, <@total_length>)
+sequence_pointer = field_ref(header_pointer, <@sequence_tag>)
+
+# Convert each fixed-width field explicitly; the original field types are preserved.
+source_port_host = deref(source_port_pointer)
+source_port_wire = byte_swap(source_port_host)
+store(source_port_pointer, source_port_wire)
+
+destination_port_wire = byte_swap(deref(destination_port_pointer))
+store(destination_port_pointer, destination_port_wire)
+length_wire = byte_swap(deref(length_pointer))
+store(length_pointer, length_wire)
+sequence_wire = byte_swap(deref(sequence_pointer))
+store(sequence_pointer, sequence_wire)
+
+# The operation is reversible when applied twice to the same width.
+source_port_roundtrip = byte_swap(deref(source_port_pointer))
+
+# Signed values are supported too; the bit pattern is swapped at the declared width
+# and then interpreted again as a signed two's-complement value.
+signed_sample = <$-2>
+swapped_signed_sample = byte_swap(signed_sample)
+
+# IMPORTANT: this prototype demonstrates integer byte swapping only.
+# It does not serialize a packet, access a NIC, or define the network wire ABI.
