@@ -62,6 +62,8 @@ make test-uefi-qemu
 
 This builds a separate test-only EFI application and launches it with QEMU + OVMF. The test variant writes to QEMU's `isa-debug-exit` device after library initialization and firmware-console output; the normal `BOOTX64.EFI` does not contain this test hook. A successful test therefore verifies that firmware reached the NovaOS application, but does not yet verify visible console output on a physical display.
 
+The QEMU test uses the emulator's `max` CPU model so it exposes the instruction features used by the distribution-provided GNU-EFI libraries. This is a test-environment setting, not a finalized minimum CPU requirement for NovaOS hardware support.
+
 ## Clean
 
 ```sh
