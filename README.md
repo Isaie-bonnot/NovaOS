@@ -59,7 +59,7 @@ See:
 
 ## Development
 
-The initial build currently targets Linux with GNU-EFI installed. Run `make check` for repository checks and `make efi-x86_64` to build the EFI application. See the build instructions for dependencies and limitations.
+The initial build currently targets Linux with GNU-EFI installed. Run `make check` for repository checks, `make efi-x86_64` to build the normal EFI application, and `make test-uefi-qemu` to run the test-only firmware execution check. See the build instructions for dependencies and limitations.
 
 ## Project principles
 
