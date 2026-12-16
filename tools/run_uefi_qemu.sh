@@ -39,6 +39,7 @@ cp "$OVMF_VARS_TEMPLATE" "$VARS_COPY"
 printf 'Starting NovaOS UEFI application in QEMU. Close the VM window to stop it.\n'
 exec qemu-system-x86_64 \
     -machine q35 \
+    -cpu max \
     -m 256M \
     -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
     -drive if=pflash,format=raw,file="$VARS_COPY" \
