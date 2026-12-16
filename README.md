@@ -1,8 +1,10 @@
 # NovaOS
 
+[![NovaOS quality checks](https://github.com/Isaie-bonnot/NovaOS/actions/workflows/quality.yml/badge.svg)](https://github.com/Isaie-bonnot/NovaOS/actions/workflows/quality.yml)
+
 **NovaOS** is an independent operating-system project built from scratch, with the long-term goal of using the **NOVA** programming language across its system software.
 
-> **Project status:** early architecture and bootstrap stage. NovaOS is not yet a bootable operating system.
+> **Project status:** early bootstrap stage. The x86-64 UEFI application compiles successfully in GitHub Actions, but firmware execution has not yet been verified. NovaOS is not a bootable operating system.
 
 ## Vision
 
@@ -16,7 +18,9 @@
 
 The first boot and kernel components will use a small C bootstrap layer. NOVA cannot safely replace that layer until a working compiler, ABI, runtime, and low-level toolchain exist. The project will progressively move suitable components to NOVA rather than claiming self-hosting prematurely.
 
-## Repository map
+## Planned repository layout
+
+The following directories describe the intended architecture; not all are implemented yet.
 
 | Path | Purpose |
 |---|---|
@@ -34,19 +38,28 @@ The first boot and kernel components will use a small C bootstrap layer. NOVA ca
 
 ## Current milestone
 
-**M0 — repository and UEFI bootstrap preparation**
+**M1 — x86-64 UEFI proof of life**
 
-The first executable milestone is a minimal x86-64 UEFI application that can be built with a suitable GNU-EFI toolchain and launched by UEFI firmware or a virtual machine. This is a firmware test program, not yet a kernel.
+- [x] Minimal EFI application source.
+- [x] GNU-EFI compilation verified in GitHub Actions.
+- [x] Output checked as a PE32+ x86-64 EFI application.
+- [x] Build artifact uploaded by CI for seven days.
+- [ ] Launch under QEMU + OVMF and observe the firmware-console message.
+- [ ] Confirm return to firmware after the application exits.
+
+The EFI program does not load a kernel. The boot protocol, boot manager, kernel, memory management, and desktop are still design or future implementation work.
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Engineering decisions](docs/DECISIONS.md)
 - [UEFI bootstrap notes](boot/uefi/README.md)
+- [Build instructions](docs/BUILDING.md)
+- [Boot test matrix](docs/BOOT_TEST_MATRIX.md)
 
 ## Development
 
-The build files currently target Linux with GNU-EFI installed. See the UEFI README for dependencies and limitations.
+The initial build currently targets Linux with GNU-EFI installed. Run `make check` for repository checks and `make efi-x86_64` to build the EFI application. See the build instructions for dependencies and limitations.
 
 ## Project principles
 
