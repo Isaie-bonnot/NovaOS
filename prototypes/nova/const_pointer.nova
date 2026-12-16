@@ -1,0 +1,27 @@
+# NOVA prototype: read-only symbolic references for kernel metadata.
+# This is an interpreter-level demonstration, NOT a native pointer or memory access.
+
+type BootCounters {
+    usable_regions: u64
+    reserved_regions: u64
+}
+
+region_count = <$4>
+region_count_view = ref_const(region_count)
+
+# A function can receive a ConstPointer and read the referenced value.
+fn inspect_region_count(view: ConstPointer) returns Nothing {
+    observed_region_count = deref(view)
+}
+
+inspect_region_count(region_count_view)
+region_count_snapshot = deref(region_count_view)
+
+# Contrast: a normal Pointer remains writable.
+free_pages = <$256>
+free_pages_pointer = ref(free_pages)
+store(free_pages_pointer, <$255>)
+free_pages_after_update = deref(free_pages_pointer)
+
+# Deliberately do not call store(region_count_view, ...):
+# NOVA rejects a ConstPointer as the first argument to store.
